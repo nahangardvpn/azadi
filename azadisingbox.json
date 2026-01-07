@@ -1,0 +1,672 @@
+{
+	"log": {
+		"disabled": true,
+		"level": "panic"
+	},
+	"dns": {
+		"servers": [
+			{
+				"tag": "dns-direct",
+				"address": "1.1.1.1",
+				"address_resolver": "dns-local",
+				"detour": "direct"
+			},
+			{
+				"tag": "dns-remote",
+				"address": "https://1.1.1.1/dns-query",
+				"address_resolver": "dns-direct"
+			},
+			{
+				"tag": "dns-local",
+				"address": "local",
+				"detour": "direct"
+			},
+			{
+				"tag": "dns-block",
+				"address": "rcode://success"
+			}
+		],
+		"rules": [
+			{
+				"domain": [
+					"zula.ir",
+					"www.speedtest.net",
+					"researchgate.net",
+					"private.digikala.lat"
+				],
+				"server": "dns-direct"
+			},
+			{
+				"domain": "cp.cloudflare.com",
+				"server": "dns-remote",
+				"rewrite_ttl": 3000
+			},
+			{
+				"rule_set": [
+					"geosite-ads",
+					"geosite-malware",
+					"geosite-phishing",
+					"geosite-cryptominers",
+					"geoip-malware",
+					"geoip-phishing"
+				],
+				"server": "dns-block"
+			}
+		],
+		"final": "dns-remote",
+		"independent_cache": true
+	},
+	"inbounds": [
+		{
+			"type": "tun",
+			"tag": "tun-in",
+			"interface_name": "azadi",
+			"mtu": 9000,
+			"address": [
+				"172.18.0.1/30",
+				"fdfe:dcba:9876::1/126"
+			],
+			"auto_route": true,
+			"strict_route": true,
+			"route_exclude_address": [
+				"192.168.0.0/16",
+				"fc00::/7"
+			],
+			"stack": "system"
+		},
+		{
+			"type": "mixed",
+			"tag": "mixed-in",
+			"listen": "0.0.0.0",
+			"listen_port": 10808,
+			"sniff": true,
+			"sniff_override_destination": true,
+			"domain_strategy": "prefer_ipv4"
+		},
+		{
+			"type": "mixed",
+			"tag": "mixed-in2",
+			"listen": "0.0.0.0",
+			"listen_port": 10809,
+			"sniff": true,
+			"sniff_override_destination": true,
+			"domain_strategy": "prefer_ipv4"
+		},
+		{
+			"type": "direct",
+			"tag": "dns-in",
+			"listen": "0.0.0.0",
+			"listen_port": 6450
+		}
+	],
+	"outbounds": [
+		{
+			"type": "selector",
+			"tag": "select",
+			"outbounds": [
+				"auto",
+				"azadi---1",
+				"azadi---2",
+				"azadi---3",
+				"azadi---4",
+				"azadi---5",
+				"azadi---6",
+				"azadi---7",
+				"azadi---8",
+				"azadi---9",
+				"azadi---10",
+				"azadi---11",
+				"azadi---12",
+				"azadi---13",
+				"azadi---14",
+				"azadi---15",
+				"azadi---16",
+				"azadi---17"
+			],
+			"default": "auto",
+			"interrupt_exist_connections": true
+		},
+		{
+			"type": "urltest",
+			"tag": "auto",
+			"outbounds": [
+				"azadi---1",
+				"azadi---2",
+				"azadi---3",
+				"azadi---4",
+				"azadi---5",
+				"azadi---6",
+				"azadi---7",
+				"azadi---8",
+				"azadi---9",
+				"azadi---10",
+				"azadi---11",
+				"azadi---12",
+				"azadi---13",
+				"azadi---14",
+				"azadi---15",
+				"azadi---16",
+				"azadi---17"
+			],
+			"url": "http://cp.cloudflare.com/",
+			"interval": "30m0s",
+			"tolerance": 1,
+			"idle_timeout": "1h30m0s",
+			"interrupt_exist_connections": true
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---1",
+			"server": "37.153.171.253",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---2",
+			"server": "104.21.49.115",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---3",
+			"server": "188.114.96.2",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---4",
+			"server": "172.67.162.118",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---5",
+			"server": "104.21.43.168",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---6",
+			"server": "zula.ir",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---7",
+			"server": "www.speedtest.net",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---8",
+			"server": "researchgate.net",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---9",
+			"server": "173.245.59.81",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---10",
+			"server": "45.131.4.183",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---11",
+			"server": "185.146.173.52",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---12",
+			"server": "104.21.63.223",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---13",
+			"server": "172.66.47.55",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---14",
+			"server": "private.digikala.lat",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---15",
+			"server": "104.16.97.183",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---16",
+			"server": "172.66.46.251",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "vless",
+			"tag": "azadi---17",
+			"server": "162.159.152.152",
+			"server_port": 443,
+			"uuid": "ae86d08b-aea3-45c0-a27c-ef87c6cbe887",
+			"tls": {
+				"enabled": true,
+				"server_name": "Ggjd.digikala.lat",
+				"insecure": true,
+				"utls": {
+					"enabled": true,
+					"fingerprint": "chrome"
+				}
+			},
+			"transport": {
+				"type": "ws",
+				"path": "/",
+				"headers": {
+					"Host": "private.digikala.lat"
+				},
+				"early_data_header_name": "Sec-WebSocket-Protocol"
+			},
+			"packet_encoding": "xudp"
+		},
+		{
+			"type": "dns",
+			"tag": "dns-out"
+		},
+		{
+			"type": "direct",
+			"tag": "direct"
+		},
+		{
+			"type": "direct",
+			"tag": "bypass"
+		},
+		{
+			"type": "block",
+			"tag": "block"
+		}
+	],
+	"route": {
+		"rules": [
+			{
+				"inbound": "dns-in",
+				"outbound": "dns-out"
+			},
+			{
+				"port": 53,
+				"outbound": "dns-out"
+			},
+			{
+				"ip_is_private": true,
+				"outbound": "bypass"
+			},
+			{
+				"rule_set": [
+					"geosite-ads",
+					"geosite-malware",
+					"geosite-phishing",
+					"geosite-cryptominers",
+					"geoip-malware",
+					"geoip-phishing"
+				],
+				"outbound": "block"
+			}
+		],
+		"rule_set": [
+			{
+				"type": "remote",
+				"tag": "geosite-ads",
+				"format": "binary",
+				"url": "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geosite-category-ads-all.srs",
+				"update_interval": "120h0m0s"
+			},
+			{
+				"type": "remote",
+				"tag": "geosite-malware",
+				"format": "binary",
+				"url": "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geosite-malware.srs",
+				"update_interval": "120h0m0s"
+			},
+			{
+				"type": "remote",
+				"tag": "geosite-phishing",
+				"format": "binary",
+				"url": "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geosite-phishing.srs",
+				"update_interval": "120h0m0s"
+			},
+			{
+				"type": "remote",
+				"tag": "geosite-cryptominers",
+				"format": "binary",
+				"url": "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geosite-cryptominers.srs",
+				"update_interval": "120h0m0s"
+			},
+			{
+				"type": "remote",
+				"tag": "geoip-phishing",
+				"format": "binary",
+				"url": "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geoip-phishing.srs",
+				"update_interval": "120h0m0s"
+			},
+			{
+				"type": "remote",
+				"tag": "geoip-malware",
+				"format": "binary",
+				"url": "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geoip-malware.srs",
+				"update_interval": "120h0m0s"
+			}
+		],
+		"final": "select",
+		"auto_detect_interface": true
+	}
+}
